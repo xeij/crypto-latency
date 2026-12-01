@@ -137,9 +137,8 @@ and the tests run the same code. Replaying a `.raw` file reproduces the live `.e
 
 **Tests.** Catch2 tests cover decimal and timestamp parsing, websocket framing (including the RFC's masking
 example), the ring buffer (a two-thread test meant for ThreadSanitizer), and each venue's sync and gap logic
-on real recorded messages with messages deleted to create gaps. They pass locally (macOS, Apple clang) under
-AddressSanitizer + UndefinedBehaviorSanitizer and under ThreadSanitizer; the GitHub Actions workflow runs the
-same on Ubuntu and macOS.
+on real recorded messages with messages deleted to create gaps. GitHub Actions runs them on Ubuntu and macOS under
+AddressSanitizer + UndefinedBehaviorSanitizer, and on Ubuntu under ThreadSanitizer.
 
 ## Limitations
 
@@ -154,5 +153,5 @@ same on Ubuntu and macOS.
   placed in time. `bookTicker` is the planned replacement for the lead-lag work.
 - Binance quotes BTC in USDT, Coinbase in USD; the analysis uses price *changes*, not levels.
 - The receive timestamp is taken in user space after TLS decryption, not at the network card.
-- Captures have only been run on macOS. The Linux build is set up in CI but has not been run on Linux yet.
+- Captures have only been run on macOS. On Linux the build and tests pass in CI, but no capture has been recorded there.
 - Public market data only; the tool places no orders.
